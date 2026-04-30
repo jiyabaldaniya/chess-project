@@ -5,15 +5,35 @@
 /* EEEED2 */
 .dad-container {
     display: flex;
-    align-items: center;
     justify-content: center;
-    margin-top: 2rem;
+    align-items: flex-start; 
+    gap: 30px; 
 }
 
-.main-container {
-    display: flex;
-    flex-direction: column;
-    width: fit-content;
+.captured {
+    width: 150px;
+    margin-left: 20px;
+    position: relative; 
+    height: 560px;
+}
+
+/* Black captured */
+#black-captured {
+    position: absolute;
+    top: 10;
+}
+
+/* White captured →  */
+#white-captured {
+    position: absolute;
+    bottom: 0;
+}
+
+#white-captured img,
+#black-captured img {
+    width: 30px;
+    height: 30px;
+    margin: 3px;
 }
 
 .files {
@@ -34,7 +54,7 @@
     background-color: #769656;
 }
 
-img {
+.square img {
     width: 100%;
 }
 
@@ -68,4 +88,9 @@ img {
     width: 560px;
     height: 70px;
     display: flex;
+}
+
+#white-captured, #black-captured {
+  min-height: 50px;
+  margin: 10px 0;
 }

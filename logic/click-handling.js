@@ -7,6 +7,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     box.addEventListener("click", function () {
 
+      // select piece
       if (!selectedSquare) {
         if (box.children.length > 0) {
           selectedSquare = box;
@@ -15,17 +16,33 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
+      // deselect same square
       if (selectedSquare === box) {
         selectedSquare.style.outline = "";
         selectedSquare = null;
         return;
       }
 
-      if (box.children.length === 0) {
-        box.appendChild(selectedSquare.firstElementChild);
-        selectedSquare.style.outline = "";
-        selectedSquare = null;
+      // capture logic
+      if (box.children.length > 0) {
+
+        let capturedPiece = box.firstElementChild;
+
+        if (capturedPiece.src.includes("white")) {
+          // white → black side 
+          document.getElementById("black-captured").appendChild(capturedPiece);
+        } else {
+          // black → white side 
+          document.getElementById("white-captured").appendChild(capturedPiece);
+        }
       }
+
+      // move piece 
+      box.appendChild(selectedSquare.firstElementChild);
+
+      selectedSquare.style.outline = "";
+      selectedSquare = null;
+
     });
 
   }
